@@ -1,229 +1,317 @@
-# TrackMate
-## Building Administrative Tools for University Operations
-
-**Project Type:** University Capstone Project
-**Organization:** Weber State University
-**Team Size:** 4 Developers
-**Development Period:** Fall 2026 – Present
-**My Role:** Full-Stack Software Developer
-
-### Project Overview
-
-TrackMate is a full-stack web application designed to support administrative operations at Weber State University.
-
-The application provides administrative personnel with a centralized platform for managing academic information,
-coordinating course schedules, maintaining institutional directory records, and accessing financial information.
-
-Rather than developing an application from scratch, our team inherited an existing codebase and worked with the
-university's Administrative Team to expand its functionality and improve the overall user experience.
-
-This required understanding an established application architecture, working with existing data models and
-relationships, and developing features that integrated with the application's existing frontend and backend.
-
-### The Problem
-
-University administrative workflows depend on accurate and accessible information across multiple interconnected areas.
-
-Buildings, classrooms, departments, professors, courses, semesters, schedules, and financial records all contain
-relationships that need to be maintained consistently.
-
-The goal of TrackMate is to provide administrative personnel with a unified application for managing this information
-rather than relying on disconnected workflows.
-
-Our team works with an Administrative Specialist through biweekly meetings to review requirements, discuss
-functionality, and receive feedback on the application's development.
-
-### My Role & Contributions
-
-As a member of a four-person development team, I have contributed to both frontend and backend development, focusing on
-expanding administrative functionality and improving the usability and maintainability of the application.
-
-My contributions include:
-
-**1. Directory Management**
-
-Developed and expanded administrative directory functionality for managing interconnected institutional records.
-
-- Implemented CRUD functionality across campuses, buildings, rooms, departments, professors, courses, subjects, and
-semesters.
-- Developed a reusable `DirectoryEditor` React component to reduce duplicated code across administrative pages.
-- Implemented searchable directory tables and reusable ascending and descending column-sorting functionality.
-- Developed dynamic dropdowns populated through API requests to maintain relationships between institutional records.
-- Implemented backend deletion safeguards to prevent the removal of records referenced by other database collections.
-- Enhanced deletion confirmation dialogs to identify and display individual dependent records preventing deletion.
-- Worked with MongoDB document relationships, ObjectId references, and Mongoose population to support accurate record
-management.
-- Implemented compatibility handling for legacy database field names while maintaining support for updated application
-schemas.
-
-**2. Authentication & Role-Based Access**
-
-Contributed to application security, access control, and administrative navigation.
-
-- Worked with JWT-based authentication using HTTP-only cookies.
-- Implemented and refined role-based access for standard users, administrators, and super administrators.
-- Implemented conditional rendering of administrative navigation and record management controls based on user
-permissions.
-- Developed and refined backend authorization middleware to protect administrative API endpoints from unauthorized
-access.
-- Investigated permission inconsistencies between frontend components and backend services.
-- Worked to maintain appropriate access restrictions without disrupting shared application functionality.
-
-**3. Financial Management**
-
-Expanded the application's financial forecasting functionality.
-
-- Implemented functionality for creating, editing, and deleting forecast transactions.
-- Integrated confirmation workflows and user feedback into financial record management.
-- Worked with MongoDB models, Express controllers, and REST API endpoints to support financial data operations.
-- Connected frontend financial management interfaces with backend persistence and validation logic.
-
-**4. Scheduling & User Interface Improvements**
-
-Contributed to improvements across the application's academic scheduling experience.
-
-- Developed functionality for reassigning scheduled classes to existing or manually specified rooms.
-- Worked with existing scheduling models and API endpoints to support room reassignment while maintaining compatibility
-with the application's current data structure.
-- Investigated department filtering issues affecting the accuracy of displayed course schedules.
-- Improved administrative interfaces and consistency across application pages.
-- Addressed frontend and backend integration issues affecting how application data is retrieved, updated, and displayed.
-
-**5. Database Management & Legacy System Maintenance**
-
-Investigated and resolved database compatibility issues resulting from changes to the application's underlying data
-models.
-
-- Diagnosed production MongoDB duplicate-key errors caused by obsolete unique indexes associated with legacy schema
-fields.
-- Audited database collections, document structures, indexes, and existing data relationships to identify
-inconsistencies between legacy and current application models.
-- Created collection-level database backups using `mongodump` before performing production database maintenance.
-- Removed obsolete database indexes while preserving current uniqueness constraints and existing institutional records.
-- Resolved data compatibility issues across multiple administrative directory collections.
-- Implemented frontend data normalization to support both legacy and current database field structures.
-- Investigated inconsistencies between Mongoose schemas, existing database documents, and API response structures.
-
-
-**6. Production Deployment & Application Maintenance**
-
-Participated in deploying, troubleshooting, and maintaining the application within the university's production
-environment.
-
-- Worked with a Linux-based production server through SSH and command-line utilities.
-- Built production-ready React applications using Vite and npm.
-- Transferred frontend build artifacts and backend application files using SCP.
-- Managed application restarts and production environment configuration using PM2.
-- Monitored live application logs to investigate backend exceptions and database operation failures.
-- Investigated discrepancies between local development and production application behavior.
-- Worked through deployment and troubleshooting challenges associated with a production server migration.
-- Used browser developer tools, API responses, and server-side logs to trace issues across the full application stack.
-
-### Technical Implementation
-
-**Frontend**
-
-React and JavaScript provide the application's interactive user interface. Reusable components, shared context, custom
-hooks, and Axios API requests help organize application functionality and communicate with backend services. Vite
-provides the development environment and production build tooling.
-
-**Backend**
-
-Node.js and Express provide the REST API layer. Backend controllers handle application operations, validation, and
-database interactions, while authentication and authorization middleware control access to protected functionality.
-
-**Database**
-
-MongoDB and Mongoose manage application records and relationships. Referenced documents connect related entities such as
-campuses, buildings, rooms, departments, and professors. Database indexes and application-level validation help maintain
-data consistency.
-
-**Authentication**
-
-JWT-based authentication using HTTP-only cookies provides authenticated access to the application. Role-based
-authorization distinguishes standard users from administrative users and restricts access to protected application
-functionality.
-
-**Data Integrity & Compatibility**
-
-Backend dependency checks prevent the deletion of institutional records that are still referenced by other collections.
-Data normalization and legacy schema compatibility handling allow the application to work with existing institutional
-records while supporting updated data models.
-
-**Production Infrastructure**
-
-The application is hosted on a Linux-based university server. Production frontend assets are generated using Vite and
-served through Express. PM2 manages the Node.js application process, while SSH, SCP, and command-line utilities support
-deployment, maintenance, and production troubleshooting.
-
-### Challenges & Problem Solving
-
-**Resolving Legacy Database Constraints**
-
-During production testing, several administrative pages encountered database errors when attempting to create new
-records, despite functioning correctly in the local development environment.
-
-Investigation of production server logs revealed that MongoDB was enforcing unique indexes associated with fields that
-were no longer used by the current application schemas.
-
-To resolve these issues, I reviewed existing Mongoose models, inspected database documents and indexes, created
-collection-level backups, and removed confirmed obsolete indexes while preserving current uniqueness constraints.
-
-This restored record creation functionality across affected collections without requiring the removal or recreation of
-existing institutional records.
-
-The experience reinforced the importance of treating database schema evolution and index management as separate
-considerations from application source code changes.
-
-**Working Within an Existing Codebase**
-
-One of the biggest challenges was understanding an application that already contained established components, database
-models, API routes, and authentication logic.
-
-Rather than introducing unnecessary architectural changes, I worked within the existing structure and developed
-functionality that integrated with the application's established patterns.
-
-**Managing Interconnected Data**
-
-Directory records are not independent. For example, rooms reference buildings, while other institutional records may
-reference departments or professors.
-
-Implementing deletion safeguards required understanding these relationships and ensuring that records could not be
-removed without considering their dependencies.
-
-**Building Maintainable Frontend Components**
-
-As administrative functionality expanded, duplicating similar forms and table logic across multiple pages became
-increasingly difficult to maintain.
-
-Developing reusable components helped establish more consistent interfaces and reduced repeated implementation work.
-
-### What I Learned
-
-TrackMate has provided practical experience working on an existing full-stack application in a collaborative development
-environment, from feature development through production deployment and maintenance.
-
-Some of the most valuable lessons have involved:
-
-- Navigating and extending an established software architecture.
-- Designing reusable React components and custom hooks.
-- Connecting frontend functionality with REST APIs and MongoDB.
-- Implementing authentication and role-based authorization.
-- Managing document relationships and maintaining referential integrity in a document-oriented database.
-- Understanding database schema evolution, index management, and legacy data compatibility.
-- Performing database backups and controlled production database maintenance.
-- Diagnosing application issues through browser developer tools, API responses, and server logs.
-- Deploying and maintaining applications within a Linux-based production environment.
-- Understanding differences between local development and production systems.
-- Translating stakeholder feedback into application functionality.
-- Collaborating with a development team and incorporating feedback through recurring client meetings.
-
-The project has reinforced the importance of writing maintainable software that addresses actual user requirements while
-considering the long-term reliability, security, and operational needs of an application.
-
-### Technology Stack
-
-React · JavaScript · Node.js · Express · MongoDB · Mongoose · HTML · CSS · Git
-
-**Project Links:**
-[GitHub Repository](#) · [Return to Pixel Tapestry](../index.html#projects)
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TrackMate Case Study | Rick Smith – Pixel Tapestry</title><meta name="description" content="TrackMate university capstone case study: full-stack development, database maintenance and production deployment."><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"><link rel="stylesheet" href="../stylesheets/reset.css"><link rel="stylesheet" href="../stylesheets/main.css"><link rel="stylesheet" href="../stylesheets/trackmate.css"></head><body class="case-study" id="top"><header class="header-solid fixed-top py-3" id="mainHeader">
+<div class="container d-flex justify-content-between align-items-center">
+<!-- MOBILE HAMBURGER -->
+<button aria-controls="mobileMenu" aria-expanded="false" aria-label="Open navigation" class="d-lg-none p-0 m-0" id="mobileMenuToggle"><span aria-hidden="true" style="color:white;font-size:2rem">☰</span></button>
+<!-- DESKTOP NAVIGATION -->
+<nav class="visible-nav d-none d-lg-flex" id="desktopNav">
+<ul class="nav mb-0">
+<li class="nav-item"><a class="nav-link" href="../index.html#hero">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#skills">Tech</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#projects">Projects</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#contact">Contact</a></li>
+</ul>
+</nav>
+<!-- DESKTOP ICONS -->
+<div class="header-icons d-none d-lg-flex align-items-center gap-4">
+<img alt="Toggle Dark Mode" class="header-icon-img clickable toggleColorButton" id="toggleColorButton" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAB+klEQVR4nO2WTUuUURTHr4g454JYtNKmAT+EEaFfIUiUloE85z+IIRG1qi8ShW5ctY1UcDFzzlVpESltokj6BKWYmywduePMCMPzcmfmcVb+4S4eeO79nfd7jclJFvLRsu7kdV6wLLTml+mXLMQ1oZdLXG6AwoLcIejScCQT2WDV3oFwJWJZtqz/iPVzX0JNZZ0l6GHLE5bnyeC65717SpDF9hASVyfNVaoAeWQhZ+3g0ceVG52eZaHbQcXWKKKDmIKpGXwa6gIclnuCrsZBG20y1gm0EFWnm3sLcFPJP8KVLOQkCUxluRvo5XaK8S4GrM+SN/iq1pdh4NjeriX2OEHW0sAE2Q0BXzriplqhZrmfbCnrz1SPPTxyD3MvLgs9zgJb1u83sTkaDg4YLAQ5ygTXB4l+MHPvBsP9zpCFfAsBX+RbN7oZKLEilvVQcKM1fhCqM8bUBkyGhttutXbwk87AzdDLnoW8osjdo/mtcZ+GkcXNW/7bQl4Q9Is/O3VcWuj/buAZkTmh8s7t1JAQ69vcwSyvs1JhvGWh1R2Yht8UVYqZ4Auvqw8sy2kOIT7zZwVBW3DoUk9wllNiKXcEbcpb203YCfLLP5tML6L5rXGCvgmrdvlL0JV6S+UliipF/w7zNxhBv1rWP/XZzrJPkPcEeRpcRNcyfdQ52zjPiYUWXPcAAAAASUVORK5CYII=" title="dark-mode"/>
+<a href="https://www.linkedin.com/in/rtsmith801/" rel="noopener noreferrer" target="_blank">
+<img alt="LinkedIn" class="header-icon-img clickable" id="linkedinIcon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAABL1BMVEUAAAAUdsQMZ8QLZsMKZ8IKZsIMaMUKZsMKZsMLZ8MLZsMKZ8MNacQKZsIOZsMKZ8MMaMUKZ8IMaMUKZsP///8LZsMKZ8IOaMYNZ8MKZsIKaMMLZ8QNZsYzZswPacMNacQMZ8ULZsQLZsIKZ8MKZ8MLZ8MMaMIaZswggN8MaMQKZsILZ8MOacRVqv8LZsQLZ8MLZsILaMUQaMcKZsILZ8MOasYrgNULZsMLZsMOccZAgP8LZsMSbcgRZswLZsIKZ8MLZ8MKZsMMZ8MKacQPbMkLZ8MMZsIcccYKZsIKZscLZsIOZ8gLZ8ILZ8MKZsMLZ8ILZ8QLaMIKZsMNa8kMZsMNacQMZsIMaMMKZ8MKZ8ILb8gMZ8INaMIMZ8QNZswLZ8KAgP8KZ8ILZ8MKZ8ILZsND84JWAAAAZXRSTlMADYHP8/9C4P7Q8qtOrDfdFvssmAHZlzZNsXtFKAURJz51ufbMulgKCGfevDgDX+7vYCDK2CQGotQSBLscD9b9ofmaSSGmggn3MrQluG/67HRx5RNVPZtAx/gXKjtoFIYCxtXf6D5cyO8AAAGZSURBVHgB7dqDeixBEIbhf1Br+9hmbGfjbGzj/m8hxnTHmaqw34fLbzks7LFsxyV2rmNbOBAIkpBg4OD5QyQmFACsIAkKWrBJlI0wiXLgkigXJOyBBkwgEhEMhKIxC7Bi8ZBMIJjAkURQIpBM4UQqyR9IZ+CRSbMHslBk2QMJKBLcATcHRc5lDuShyYsHxD+ix/YlUwGKrPgf7ZEsKhTBIo4Ug1KL65IFWKVo6HGucBQmYALui5evXqfevH33/sPHT9cNQHHutZ/pwJev33Dq+4+fvIFfv6H58/cfX+B/Fc5RXcMVqK3DueobeAKNTbhA8y+OQEsrLtTWzhDI4BKZDv+By3VKB6q7hAPolg70cAV6fxTi5b4idP0DLIHBITr0axiaEY7AaIWOjRWhGmcITJDH5BQU0/4DM+q/aRaKOf+BeVIsLMJryXdgmTQr8Fr1HVgjTRle674DG6TZhMJ3YIs028yBT6SpMAfoDBMwARMwARMwARMwgScREGACJsBL/pS7Q6Ic+bEH8cEN8dET+eEZwLLDcuM/u3TynVVnZG+NAAAAAElFTkSuQmCC" title="LinkedIn"/>
+</a>
+<a href="https://github.com/RTSmith801" rel="noopener noreferrer" target="_blank">
+<img alt="GitHub" class="header-icon-img clickable" id="githubIcon" src="data:image/svg+xml,%3csvg%20width='98'%20height='96'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M48.854%200C21.839%200%200%2022%200%2049.217c0%2021.756%2013.993%2040.172%2033.405%2046.69%202.427.49%203.316-1.059%203.316-2.362%200-1.141-.08-5.052-.08-9.127-13.59%202.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015%204.934.326%207.523%205.052%207.523%205.052%204.367%207.496%2011.404%205.378%2014.235%204.074.404-3.178%201.699-5.378%203.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283%200-5.378%201.94-9.778%205.014-13.2-.485-1.222-2.184-6.275.486-13.038%200%200%204.125-1.304%2013.426%205.052a46.97%2046.97%200%200%201%2012.214-1.63c4.125%200%208.33.571%2012.213%201.63%209.302-6.356%2013.427-5.052%2013.427-5.052%202.67%206.763.97%2011.816.485%2013.038%203.155%203.422%205.015%207.822%205.015%2013.2%200%2018.905-11.404%2023.06-22.324%2024.283%201.78%201.548%203.316%204.481%203.316%209.126%200%206.6-.08%2011.897-.08%2013.526%200%201.304.89%202.853%203.316%202.364%2019.412-6.52%2033.405-24.935%2033.405-46.691C97.707%2022%2075.788%200%2048.854%200z'%20fill='%230a66c2'/%3e%3c/svg%3e" title="GitHub"/>
+</a>
+<a href="https://drive.google.com/file/d/1aClXcr0sHIHM-DMqapqTMjyhYWhctdd6/view?usp=sharing" rel="noopener noreferrer" target="_blank">
+<img alt="Resume" class="header-icon-img clickable" id="resumeIcon" src="/assets/resume_icon_blue-DK6ogLEF.png" title="Resume"/>
+</a>
+</div>
+<!-- MOBILE MENU -->
+<div class="d-lg-none" id="mobileMenu">
+<ul class="nav flex-column mb-3">
+<li class="nav-item"><a class="nav-link" href="../index.html#hero">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#skills">Tech</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#projects">Projects</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="../index.html#contact">Contact</a></li>
+</ul>
+<!-- MOBILE ICONS -->
+<div class="d-flex gap-3 pt-2 border-top">
+<img alt="Toggle Dark Mode" class="header-icon-img clickable toggleColorButtonMobile" id="toggleColorButtonMobile" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAB+klEQVR4nO2WTUuUURTHr4g454JYtNKmAT+EEaFfIUiUloE85z+IIRG1qi8ShW5ctY1UcDFzzlVpESltokj6BKWYmywduePMCMPzcmfmcVb+4S4eeO79nfd7jclJFvLRsu7kdV6wLLTml+mXLMQ1oZdLXG6AwoLcIejScCQT2WDV3oFwJWJZtqz/iPVzX0JNZZ0l6GHLE5bnyeC65717SpDF9hASVyfNVaoAeWQhZ+3g0ceVG52eZaHbQcXWKKKDmIKpGXwa6gIclnuCrsZBG20y1gm0EFWnm3sLcFPJP8KVLOQkCUxluRvo5XaK8S4GrM+SN/iq1pdh4NjeriX2OEHW0sAE2Q0BXzriplqhZrmfbCnrz1SPPTxyD3MvLgs9zgJb1u83sTkaDg4YLAQ5ygTXB4l+MHPvBsP9zpCFfAsBX+RbN7oZKLEilvVQcKM1fhCqM8bUBkyGhttutXbwk87AzdDLnoW8osjdo/mtcZ+GkcXNW/7bQl4Q9Is/O3VcWuj/buAZkTmh8s7t1JAQ69vcwSyvs1JhvGWh1R2Yht8UVYqZ4Auvqw8sy2kOIT7zZwVBW3DoUk9wllNiKXcEbcpb203YCfLLP5tML6L5rXGCvgmrdvlL0JV6S+UliipF/w7zNxhBv1rWP/XZzrJPkPcEeRpcRNcyfdQ52zjPiYUWXPcAAAAASUVORK5CYII="/>
+<a href="https://www.linkedin.com/in/rtsmith801/" rel="noopener noreferrer" target="_blank">
+<img alt="LinkedIn" class="header-icon-img clickable" id="linkedinIconMobile" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAABL1BMVEUAAAAUdsQMZ8QLZsMKZ8IKZsIMaMUKZsMKZsMLZ8MLZsMKZ8MNacQKZsIOZsMKZ8MMaMUKZ8IMaMUKZsP///8LZsMKZ8IOaMYNZ8MKZsIKaMMLZ8QNZsYzZswPacMNacQMZ8ULZsQLZsIKZ8MKZ8MLZ8MMaMIaZswggN8MaMQKZsILZ8MOacRVqv8LZsQLZ8MLZsILaMUQaMcKZsILZ8MOasYrgNULZsMLZsMOccZAgP8LZsMSbcgRZswLZsIKZ8MLZ8MKZsMMZ8MKacQPbMkLZ8MMZsIcccYKZsIKZscLZsIOZ8gLZ8ILZ8MKZsMLZ8ILZ8QLaMIKZsMNa8kMZsMNacQMZsIMaMMKZ8MKZ8ILb8gMZ8INaMIMZ8QNZswLZ8KAgP8KZ8ILZ8MKZ8ILZsND84JWAAAAZXRSTlMADYHP8/9C4P7Q8qtOrDfdFvssmAHZlzZNsXtFKAURJz51ufbMulgKCGfevDgDX+7vYCDK2CQGotQSBLscD9b9ofmaSSGmggn3MrQluG/67HRx5RNVPZtAx/gXKjtoFIYCxtXf6D5cyO8AAAGZSURBVHgB7dqDeixBEIbhf1Br+9hmbGfjbGzj/m8hxnTHmaqw34fLbzks7LFsxyV2rmNbOBAIkpBg4OD5QyQmFACsIAkKWrBJlI0wiXLgkigXJOyBBkwgEhEMhKIxC7Bi8ZBMIJjAkURQIpBM4UQqyR9IZ+CRSbMHslBk2QMJKBLcATcHRc5lDuShyYsHxD+ix/YlUwGKrPgf7ZEsKhTBIo4Ug1KL65IFWKVo6HGucBQmYALui5evXqfevH33/sPHT9cNQHHutZ/pwJev33Dq+4+fvIFfv6H58/cfX+B/Fc5RXcMVqK3DueobeAKNTbhA8y+OQEsrLtTWzhDI4BKZDv+By3VKB6q7hAPolg70cAV6fxTi5b4idP0DLIHBITr0axiaEY7AaIWOjRWhGmcITJDH5BQU0/4DM+q/aRaKOf+BeVIsLMJryXdgmTQr8Fr1HVgjTRle674DG6TZhMJ3YIs028yBT6SpMAfoDBMwARMwARMwARMwgScREGACJsBL/pS7Q6Ic+bEH8cEN8dET+eEZwLLDcuM/u3TynVVnZG+NAAAAAElFTkSuQmCC"/>
+</a>
+<a href="https://github.com/RTSmith801" rel="noopener noreferrer" target="_blank">
+<img alt="GitHub" class="header-icon-img clickable" id="githubIconMobile" src="data:image/svg+xml,%3csvg%20width='98'%20height='96'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M48.854%200C21.839%200%200%2022%200%2049.217c0%2021.756%2013.993%2040.172%2033.405%2046.69%202.427.49%203.316-1.059%203.316-2.362%200-1.141-.08-5.052-.08-9.127-13.59%202.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015%204.934.326%207.523%205.052%207.523%205.052%204.367%207.496%2011.404%205.378%2014.235%204.074.404-3.178%201.699-5.378%203.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283%200-5.378%201.94-9.778%205.014-13.2-.485-1.222-2.184-6.275.486-13.038%200%200%204.125-1.304%2013.426%205.052a46.97%2046.97%200%200%201%2012.214-1.63c4.125%200%208.33.571%2012.213%201.63%209.302-6.356%2013.427-5.052%2013.427-5.052%202.67%206.763.97%2011.816.485%2013.038%203.155%203.422%205.015%207.822%205.015%2013.2%200%2018.905-11.404%2023.06-22.324%2024.283%201.78%201.548%203.316%204.481%203.316%209.126%200%206.6-.08%2011.897-.08%2013.526%200%201.304.89%202.853%203.316%202.364%2019.412-6.52%2033.405-24.935%2033.405-46.691C97.707%2022%2075.788%200%2048.854%200z'%20fill='%230a66c2'/%3e%3c/svg%3e"/>
+</a>
+<a href="https://drive.google.com/file/d/1VkA_sOrytsFKQpcLzm9QCuUF0MzwTtFb/view?usp=sharing" rel="noopener noreferrer" target="_blank">
+<img alt="Resume" class="header-icon-img clickable" id="resumeIconMobile" src="/assets/resume_icon_blue-DK6ogLEF.png"/>
+</a>
+</div>
+</div>
+</div>
+</header><main><div class="container case-wrap"><section class="case-hero"><p class="case-eyebrow">Pixel Tapestry / Project Case Study</p><h1>TrackMate</h1><h2>Building Administrative Tools for University Operations</h2><dl class="case-meta"><div><dt>Project Type</dt><dd>University Capstone Project</dd></div><div><dt>Organization</dt><dd>Weber State University</dd></div><div><dt>Team Size</dt><dd>4 Developers</dd></div><div><dt>Development Period</dt><dd>Fall 2026 – Present</dd></div><div><dt>My Role</dt><dd>Full-Stack Software Developer</dd></div></dl><a class="btn" href="../index.html#projects">← Back to Projects</a></section><nav class="case-toc" aria-label="Case study sections"><a href="#project-overview">Project Overview</a><a href="#the-problem">The Problem</a><a href="#my-role-contributions">My Role & Contributions</a><a href="#technical-implementation">Technical Implementation</a><a href="#challenges-problem-solving">Challenges & Problem
+Solving</a><a href="#what-i-learned">What I Learned</a><a href="#technology-stack">Technology Stack</a></nav><section class="case-section" id="project-overview"><h2 id="project-overview">Project Overview</h2>
+<p>TrackMate is a full-stack web application designed to support
+administrative operations at Weber State University.</p>
+<p>The application provides administrative personnel with a centralized
+platform for managing academic information, coordinating course
+schedules, maintaining institutional directory records, and accessing
+financial information.</p>
+<p>Rather than developing an application from scratch, our team
+inherited an existing codebase and worked with the university’s
+Administrative Team to expand its functionality and improve the overall
+user experience.</p>
+<p>This required understanding an established application architecture,
+working with existing data models and relationships, and developing
+features that integrated with the application’s existing frontend and
+backend.</p>
+</section><section class="case-section" id="the-problem"><h2 id="the-problem">The Problem</h2>
+<p>University administrative workflows depend on accurate and accessible
+information across multiple interconnected areas.</p>
+<p>Buildings, classrooms, departments, professors, courses, semesters,
+schedules, and financial records all contain relationships that need to
+be maintained consistently.</p>
+<p>The goal of TrackMate is to provide administrative personnel with a
+unified application for managing this information rather than relying on
+disconnected workflows.</p>
+<p>Our team works with an Administrative Specialist through biweekly
+meetings to review requirements, discuss functionality, and receive
+feedback on the application’s development.</p>
+</section><section class="case-section" id="my-role-contributions"><h2 id="my-role-contributions">My Role &amp; Contributions</h2>
+<p>As a member of a four-person development team, I have contributed to
+both frontend and backend development, focusing on expanding
+administrative functionality and improving the usability and
+maintainability of the application.</p>
+<p>My contributions include:</p>
+<h3 id="directory-management">1. Directory Management</h3>
+<p>Developed and expanded administrative directory functionality for
+managing interconnected institutional records.</p>
+<ul>
+<li>Implemented CRUD functionality across campuses, buildings, rooms,
+departments, professors, courses, subjects, and semesters.</li>
+<li>Developed a reusable <code>DirectoryEditor</code> React component to
+reduce duplicated code across administrative pages.</li>
+<li>Implemented searchable directory tables and reusable ascending and
+descending column-sorting functionality.</li>
+<li>Developed dynamic dropdowns populated through API requests to
+maintain relationships between institutional records.</li>
+<li>Implemented backend deletion safeguards to prevent the removal of
+records referenced by other database collections.</li>
+<li>Enhanced deletion confirmation dialogs to identify and display
+individual dependent records preventing deletion.</li>
+<li>Worked with MongoDB document relationships, ObjectId references, and
+Mongoose population to support accurate record management.</li>
+<li>Implemented compatibility handling for legacy database field names
+while maintaining support for updated application schemas.</li>
+</ul>
+<h3 id="authentication-role-based-access">2. Authentication &amp;
+Role-Based Access</h3>
+<p>Contributed to application security, access control, and
+administrative navigation.</p>
+<ul>
+<li>Worked with JWT-based authentication using HTTP-only cookies.</li>
+<li>Implemented and refined role-based access for standard users,
+administrators, and super administrators.</li>
+<li>Implemented conditional rendering of administrative navigation and
+record management controls based on user permissions.</li>
+<li>Developed and refined backend authorization middleware to protect
+administrative API endpoints from unauthorized access.</li>
+<li>Investigated permission inconsistencies between frontend components
+and backend services.</li>
+<li>Worked to maintain appropriate access restrictions without
+disrupting shared application functionality.</li>
+</ul>
+<h3 id="financial-management">3. Financial Management</h3>
+<p>Expanded the application’s financial forecasting functionality.</p>
+<ul>
+<li>Implemented functionality for creating, editing, and deleting
+forecast transactions.</li>
+<li>Integrated confirmation workflows and user feedback into financial
+record management.</li>
+<li>Worked with MongoDB models, Express controllers, and REST API
+endpoints to support financial data operations.</li>
+<li>Connected frontend financial management interfaces with backend
+persistence and validation logic.</li>
+</ul>
+<h3 id="scheduling-user-interface-improvements">4. Scheduling &amp; User
+Interface Improvements</h3>
+<p>Contributed to improvements across the application’s academic
+scheduling experience.</p>
+<ul>
+<li>Developed functionality for reassigning scheduled classes to
+existing or manually specified rooms.</li>
+<li>Worked with existing scheduling models and API endpoints to support
+room reassignment while maintaining compatibility with the application’s
+current data structure.</li>
+<li>Investigated department filtering issues affecting the accuracy of
+displayed course schedules.</li>
+<li>Improved administrative interfaces and consistency across
+application pages.</li>
+<li>Addressed frontend and backend integration issues affecting how
+application data is retrieved, updated, and displayed.</li>
+</ul>
+<h3 id="database-management-legacy-system-maintenance">5. Database
+Management &amp; Legacy System Maintenance</h3>
+<p>Investigated and resolved database compatibility issues resulting
+from changes to the application’s underlying data models.</p>
+<ul>
+<li>Diagnosed production MongoDB duplicate-key errors caused by obsolete
+unique indexes associated with legacy schema fields.</li>
+<li>Audited database collections, document structures, indexes, and
+existing data relationships to identify inconsistencies between legacy
+and current application models.</li>
+<li>Created collection-level database backups using
+<code>mongodump</code> before performing production database
+maintenance.</li>
+<li>Removed obsolete database indexes while preserving current
+uniqueness constraints and existing institutional records.</li>
+<li>Resolved data compatibility issues across multiple administrative
+directory collections.</li>
+<li>Implemented frontend data normalization to support both legacy and
+current database field structures.</li>
+<li>Investigated inconsistencies between Mongoose schemas, existing
+database documents, and API response structures.</li>
+</ul>
+<h3 id="production-deployment-application-maintenance">6. Production
+Deployment &amp; Application Maintenance</h3>
+<p>Participated in deploying, troubleshooting, and maintaining the
+application within the university’s production environment.</p>
+<ul>
+<li>Worked with a Linux-based production server through SSH and
+command-line utilities.</li>
+<li>Built production-ready React applications using Vite and npm.</li>
+<li>Transferred frontend build artifacts and backend application files
+using SCP.</li>
+<li>Managed application restarts and production environment
+configuration using PM2.</li>
+<li>Monitored live application logs to investigate backend exceptions
+and database operation failures.</li>
+<li>Investigated discrepancies between local development and production
+application behavior.</li>
+<li>Worked through deployment and troubleshooting challenges associated
+with a production server migration.</li>
+<li>Used browser developer tools, API responses, and server-side logs to
+trace issues across the full application stack.</li>
+</ul>
+</section><section class="case-section" id="technical-implementation"><h2 id="technical-implementation">Technical Implementation</h2>
+<h3 id="frontend">Frontend</h3>
+<p>React and JavaScript provide the application’s interactive user
+interface. Reusable components, shared context, custom hooks, and Axios
+API requests help organize application functionality and communicate
+with backend services. Vite provides the development environment and
+production build tooling.</p>
+<h3 id="backend">Backend</h3>
+<p>Node.js and Express provide the REST API layer. Backend controllers
+handle application operations, validation, and database interactions,
+while authentication and authorization middleware control access to
+protected functionality.</p>
+<h3 id="database">Database</h3>
+<p>MongoDB and Mongoose manage application records and relationships.
+Referenced documents connect related entities such as campuses,
+buildings, rooms, departments, and professors. Database indexes and
+application-level validation help maintain data consistency.</p>
+<h3 id="authentication">Authentication</h3>
+<p>JWT-based authentication using HTTP-only cookies provides
+authenticated access to the application. Role-based authorization
+distinguishes standard users from administrative users and restricts
+access to protected application functionality.</p>
+<h3 id="data-integrity-compatibility">Data Integrity &amp;
+Compatibility</h3>
+<p>Backend dependency checks prevent the deletion of institutional
+records that are still referenced by other collections. Data
+normalization and legacy schema compatibility handling allow the
+application to work with existing institutional records while supporting
+updated data models.</p>
+<h3 id="production-infrastructure">Production Infrastructure</h3>
+<p>The application is hosted on a Linux-based university server.
+Production frontend assets are generated using Vite and served through
+Express. PM2 manages the Node.js application process, while SSH, SCP,
+and command-line utilities support deployment, maintenance, and
+production troubleshooting.</p>
+</section><section class="case-section" id="challenges-problem-solving"><h2 id="challenges-problem-solving">Challenges &amp; Problem
+Solving</h2>
+<h3 id="resolving-legacy-database-constraints">Resolving Legacy Database
+Constraints</h3>
+<p>During production testing, several administrative pages encountered
+database errors when attempting to create new records, despite
+functioning correctly in the local development environment.</p>
+<p>Investigation of production server logs revealed that MongoDB was
+enforcing unique indexes associated with fields that were no longer used
+by the current application schemas.</p>
+<p>To resolve these issues, I reviewed existing Mongoose models,
+inspected database documents and indexes, created collection-level
+backups, and removed confirmed obsolete indexes while preserving current
+uniqueness constraints.</p>
+<p>This restored record creation functionality across affected
+collections without requiring the removal or recreation of existing
+institutional records.</p>
+<p>The experience reinforced the importance of treating database schema
+evolution and index management as separate considerations from
+application source code changes.</p>
+<h3 id="working-within-an-existing-codebase">Working Within an Existing
+Codebase</h3>
+<p>One of the biggest challenges was understanding an application that
+already contained established components, database models, API routes,
+and authentication logic.</p>
+<p>Rather than introducing unnecessary architectural changes, I worked
+within the existing structure and developed functionality that
+integrated with the application’s established patterns.</p>
+<h3 id="managing-interconnected-data">Managing Interconnected Data</h3>
+<p>Directory records are not independent. For example, rooms reference
+buildings, while other institutional records may reference departments
+or professors.</p>
+<p>Implementing deletion safeguards required understanding these
+relationships and ensuring that records could not be removed without
+considering their dependencies.</p>
+<h3 id="building-maintainable-frontend-components">Building Maintainable
+Frontend Components</h3>
+<p>As administrative functionality expanded, duplicating similar forms
+and table logic across multiple pages became increasingly difficult to
+maintain.</p>
+<p>Developing reusable components helped establish more consistent
+interfaces and reduced repeated implementation work.</p>
+</section><section class="case-section" id="what-i-learned"><h2 id="what-i-learned">What I Learned</h2>
+<p>TrackMate has provided practical experience working on an existing
+full-stack application in a collaborative development environment, from
+feature development through production deployment and maintenance.</p>
+<p>Some of the most valuable lessons have involved:</p>
+<ul>
+<li>Navigating and extending an established software architecture.</li>
+<li>Designing reusable React components and custom hooks.</li>
+<li>Connecting frontend functionality with REST APIs and MongoDB.</li>
+<li>Implementing authentication and role-based authorization.</li>
+<li>Managing document relationships and maintaining referential
+integrity in a document-oriented database.</li>
+<li>Understanding database schema evolution, index management, and
+legacy data compatibility.</li>
+<li>Performing database backups and controlled production database
+maintenance.</li>
+<li>Diagnosing application issues through browser developer tools, API
+responses, and server logs.</li>
+<li>Deploying and maintaining applications within a Linux-based
+production environment.</li>
+<li>Understanding differences between local development and production
+systems.</li>
+<li>Translating stakeholder feedback into application
+functionality.</li>
+<li>Collaborating with a development team and incorporating feedback
+through recurring client meetings.</li>
+</ul>
+<p>The project has reinforced the importance of writing maintainable
+software that addresses actual user requirements while considering the
+long-term reliability, security, and operational needs of an
+application.</p>
+</section><section class="case-section" id="technology-stack"><h2>Technology Stack</h2><div class="case-tech"><div><i aria-hidden="true" class="devicon-react-original"></i><span>React</span></div><div><i aria-hidden="true" class="devicon-javascript-plain"></i><span>JavaScript</span></div><div><i aria-hidden="true" class="devicon-nodejs-plain"></i><span>Node.js</span></div><div><i aria-hidden="true" class="devicon-express-original"></i><span>Express</span></div><div><i aria-hidden="true" class="devicon-mongodb-plain"></i><span>MongoDB</span></div><div><i aria-hidden="true" class="devicon-mongoose-original"></i><span>Mongoose</span></div><div><i aria-hidden="true" class="devicon-vite-original"></i><span>Vite</span></div><div><i aria-hidden="true" class="devicon-html5-plain"></i><span>HTML</span></div><div><i aria-hidden="true" class="devicon-css3-plain"></i><span>CSS</span></div><div><i aria-hidden="true" class="devicon-git-plain"></i><span>Git</span></div><div><i aria-hidden="true" class="devicon-linux-plain"></i><span>Linux</span></div></div><p class="mt-3">REST APIs · Axios · JWT · RBAC · MongoDB Shell · mongodump · SSH · SCP · PM2 · npm</p></section><div class="py-4"><!-- Add an approved TrackMate repository URL here when available. --><a class="btn" href="../index.html#projects">← Back to Projects</a><a class="btn" href="../index.html#contact">Get in Touch</a></div></div></main><footer class="d-flex flex-column align-items-center justify-content-center gap-3 py-4 bg-dark text-light">
+<a aria-label="Back to top" class="nav-link" href="#top">▵</a>
+<nav class="d-flex gap-3">
+<a href="https://www.linkedin.com/in/rtsmith801/" rel="noopener noreferrer" target="_blank">
+<img alt="LinkedIn" class="clickable" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAQAAABIkb+zAAACPElEQVR42u3csWtTURTH8VNtRYUgaomLQwVLRTI5NIK0SMDBod0KbrrVTQp2coqD/0JLnXTo0i4FB20zVxDhdVCxQ+1bBAdRaEBti/k6hLa0zbs3qWLOCec338N7H/Jy37mBHBERESFHmYQqFlIloUxO9kKJFGtJKe3dfg2LqVGqPzwpVpOSE8pYTllYMQ1IxMjOk7kjCcbjAAc4oNlssGETUGOO0XrrRI5R5nU1HjFASlEOhKKm5iMMWCMvDUKeNQuAbQqSEQps6wdMSyBM6wcUg4CidkCVriCgS0cbmA1YlUhYdYA/Qh39JYYp69uo+ReZ+Vai3swNHrr9QTvN3E47PbLbTo8wZ6ud7oADjZ+JHeAABzRoFBd4xC2ukKeHswwwzCSv+PGPAcFeqOm1vN23cJE7nM5YeZJxPmkGVLgePWUc5y7fNAK+c0+aDH280Qb4yGVpIZzguSbAO85Ji6GbihbAEhflCOEMH3QACnLEUOC3AsDfhGfWAX1smgaIMGMdcFsZgEuMM8U8szw+fN5usP4UP9UAuMaLA2UV+qNVL5UAeMBWg4t8jX0OPFQBYCLzMp85H6wcUwBgKPhKehqsvakB8Dq4lfziQqD2atsB3Ii2NPcD1b3tBzyJAmYD1cfaD1iOAt63cq3/D1iPAr7oBsR/bdjSDWjmZOUABzjAAQ5wgAMc4AAHOMABDnCAAxzgADUAC3GAAxzggHYDzP8lPTENSDpgLIP1wRjmR5N0wHCY3fE8KxbH8/wBDD3D9r2n22UAAAAASUVORK5CYII=" title="LinkedIn"/>
+</a>
+<a href="https://github.com/RTSmith801" rel="noopener noreferrer" target="_blank">
+<img alt="GitHub" class="clickable" src="data:image/svg+xml,%3csvg%20width='98'%20height='96'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M48.854%200C21.839%200%200%2022%200%2049.217c0%2021.756%2013.993%2040.172%2033.405%2046.69%202.427.49%203.316-1.059%203.316-2.362%200-1.141-.08-5.052-.08-9.127-13.59%202.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015%204.934.326%207.523%205.052%207.523%205.052%204.367%207.496%2011.404%205.378%2014.235%204.074.404-3.178%201.699-5.378%203.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283%200-5.378%201.94-9.778%205.014-13.2-.485-1.222-2.184-6.275.486-13.038%200%200%204.125-1.304%2013.426%205.052a46.97%2046.97%200%200%201%2012.214-1.63c4.125%200%208.33.571%2012.213%201.63%209.302-6.356%2013.427-5.052%2013.427-5.052%202.67%206.763.97%2011.816.485%2013.038%203.155%203.422%205.015%207.822%205.015%2013.2%200%2018.905-11.404%2023.06-22.324%2024.283%201.78%201.548%203.316%204.481%203.316%209.126%200%206.6-.08%2011.897-.08%2013.526%200%201.304.89%202.853%203.316%202.364%2019.412-6.52%2033.405-24.935%2033.405-46.691C97.707%2022%2075.788%200%2048.854%200z'%20fill='%23fbfbff'/%3e%3c/svg%3e" title="GitHub"/>
+</a>
+<a href="https://drive.google.com/file/d/1VkA_sOrytsFKQpcLzm9QCuUF0MzwTtFb/view?usp=sharing" rel="noopener noreferrer" target="_blank">
+<img alt="Resume" class="clickable" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAACXBIWXMAAAsTAAALEwEAmpwYAAADBklEQVR4nO2csYrUUBSGr42ohYV266ylnfgGvoKdaGnnM/gEVhYqsoggWIqlu7aC2thbKiwWdopgsTl/9JfgVONuJpPJ5L+T+x845Z5Mvi/3ZnNyZlJyOBwOh2PkAEgnT2Qwtg8LQfsFaSHIa8VaCPQSLAR68BYCPWwLgR6whUAP1UKgB2khGcCDheiBwUL0kGAh7RAiCID3q4pXSZ4luQPwgRpmsU/qdc3bx9WuKl6L4Es11NKEfGqrT/JcBH+owZYk5HmHY7xXgy1JyLMOx/jYt34E90leWvc8Sc4ieFCCkLfLjhHBw771G5BDnSvJ3RKEfGmrT/LiOvUtZHVoex2kf15jyzoYQkqzOiL4ZvIrJIKv2uqTPB3BbwOsREmmLRTyG+CNlvqP1VCLEjLPDyRPLdYmeSGCP9VQSxTS5MMFGWcAvlMDLVZIBL8uCJmpYZYu5HBByI4aZrFCIlhVFe8cU/vJALX9pL4CrOaG/ejoiFdOEh7B682/xvMW/cpC/GDYTcSvCN4jeb7rSiR5GeDTCP6xkAG3rAh+b15EpZ5R17y1ihQ/qS8HdDetGRF8ob5Zd800dij29LrmTTXoyQgpLZOFUC7BQqAHbyHQw7YQ6AFbCPRQLQR6kBaSATxYiB4YLEQPCRaiBwML0cNABunWCfQSLAR68FsrZP6Oe7AB6KGm15e9e5/s9LtCRpfp9S6fa5LT7xaS35bVTKPvppGD/6bXl21Zs75/v7UrpLRMFkK5BAuBHryFQA/bQqAHbCHQQ7UQ6EFaSAbwUKKQob6vMXTPKYKvO/Sy9icnZIzWCXv0nNzLspDNRG69LPb8xQX3sgrJNHaoTxiZp4VAL8FCoAdvIdDDthDoAVsI9FAtBHqQxQjZdC+rby/KvSxB0HNZ/1+JnsvKb8vyXNYmQ33TROa5UfgWQgtBBle5Vwj0IC0kA3iwED0wWIgeEixEDwYWooeBDNLPIdBLsBDowVsI9LAtBHrAFgI9VAuBHqSFZAAPFqIHBgvRQ8KUhTgcDocjlR5/AZn7VsMwCsJeAAAAAElFTkSuQmCC" title="Resume"/>
+</a>
+</nav>
+</footer><script>(() => { const body=document.body; const toggles=[...document.querySelectorAll('#toggleColorButton,#toggleColorButtonMobile')]; let dark=false; try { dark=localStorage.getItem('pixeltapestry-case-theme')==='dark'; } catch {} function apply(){body.classList.toggle('case-dark',dark); toggles.forEach(el=>el.setAttribute('aria-pressed',String(dark)));} toggles.forEach(el=>{el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label','Toggle dark mode');const toggle=()=>{dark=!dark;apply();try{localStorage.setItem('pixeltapestry-case-theme',dark?'dark':'light');}catch{}};el.addEventListener('click',toggle);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});});apply();const button=document.getElementById('mobileMenuToggle'),menu=document.getElementById('mobileMenu');function setMenu(open){menu.classList.toggle('active',open);button.setAttribute('aria-expanded',String(open));}button.addEventListener('click',()=>setMenu(!menu.classList.contains('active')));menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('active')){setMenu(false);button.focus();}});})();</script></body></html>
