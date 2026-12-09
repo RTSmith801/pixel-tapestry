@@ -20,11 +20,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Download the latest version of the repository
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           persist-credentials: false
 
+      # Deploy website files to Bluehost
       - name: Deploy to Bluehost
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -32,16 +34,22 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
 
+          # Secure FTP connection
           protocol: ftps
           port: 21
           security: strict
 
+          # Deployment directories
           local-dir: ./
           server-dir: ./
 
-          dry-run: true
+          # Enable live deployment
+          dry-run: false
+
+          # Prevent wiping the destination directory
           dangerous-clean-slate: false
 
+          # Files and directories to ignore
           exclude: |
             **/.git*
             **/.git*/**
@@ -54,3 +62,7 @@ jobs:
             **/.user.ini
             **/php.ini
             **/cgi-bin/**
+            **/error_log
+            **/*.log
+            **/.DS_Store
+            **/Thumbs.db
