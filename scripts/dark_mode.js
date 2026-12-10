@@ -1,11 +1,11 @@
-const moonIconBlue = "icons/moon_icon_blue.png";
-const sunIconGold = "icons/sun_icon_gold.png";
-const linkedinIconBlue = "icons/linkedin_icon_blue.png";
-const linkedinIconGold = "icons/linkedin_icon_gold.png";
-const githubIconBlue = "icons/github-mark-blue.svg";
-const githubIconGold = "icons/github-mark-gold.svg";
-const resumeIconBlue = "icons/resume_icon_blue.png";
-const resumeIconGold = "icons/resume_icon_gold.png";
+const moonIconBlue = "/icons/moon_icon_blue.png";
+const sunIconGold = "/icons/sun_icon_gold.png";
+const linkedinIconBlue = "/icons/linkedin_icon_blue.png";
+const linkedinIconGold = "/icons/linkedin_icon_gold.png";
+const githubIconBlue = "/icons/github-mark-blue.svg";
+const githubIconGold = "/icons/github-mark-gold.svg";
+const resumeIconBlue = "/icons/resume_icon_blue.png";
+const resumeIconGold = "/icons/resume_icon_gold.png";
 
 document.addEventListener("DOMContentLoaded", function () {
   const toggleButtons = [
@@ -28,6 +28,9 @@ document.addEventListener("DOMContentLoaded", function () {
   ];
 
   let darkMode = false;
+
+  // Retrieve the previously selected theme
+  const savedDarkMode = localStorage.getItem("darkMode") === "true";
   const gold = "#E1BC29";
   const goldShadow = `0px 0px 10px 5px ${gold}`;
 
@@ -43,6 +46,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function toggleDarkMode() {
     darkMode = !darkMode;
+
+    // Save the selected theme
+    localStorage.setItem("darkMode", String(darkMode));
 
     const elements = document.querySelectorAll(".dark_mode_toggle");
     const elements_form = document.querySelectorAll(".dark_mode_input");
@@ -164,4 +170,11 @@ document.addEventListener("DOMContentLoaded", function () {
   toggleButtons.forEach((btn) => {
     if (btn) btn.addEventListener("click", toggleDarkMode);
   });
+
+  // -------------------------------
+  // Restore saved theme preference
+  // -------------------------------
+  if (savedDarkMode) {
+    toggleDarkMode();
+  }
 });
